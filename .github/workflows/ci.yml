@@ -1,0 +1,29 @@
+# Runs the quality checks on every push and pull request.
+# A red cross on GitHub means one of these failed: open the run to see which.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Formatting
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Colour contrast
+        run: node scripts/contrast.mjs
+      - name: Build
+        run: npm run build

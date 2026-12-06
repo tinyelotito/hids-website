@@ -10,7 +10,7 @@ Public website of the **Hacettepe International Integration and Development Soci
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 20.9 or newer.
+You need [Node.js](https://nodejs.org) 20.9 or newer (22 recommended, see `.nvmrc`).
 
 ```bash
 npm install          # once
@@ -26,6 +26,17 @@ npm run dev          # http://localhost:3000 (redirects to /en)
 | `npm run typecheck`         | TypeScript strict check                                |
 | `npm run format`            | Format all files with Prettier                         |
 | `node scripts/contrast.mjs` | Re-check colour contrast and update `docs/contrast.md` |
+
+## Documentation
+
+See [`docs/`](docs/README.md): the [build guide](docs/build-guide.md), the
+[demo status and open questions](docs/demo-status.md) and the [contrast check](docs/contrast.md).
+
+## Contributing
+
+Work on a branch named `feature/<task>`, use commit messages starting with `feat:`, `fix:`,
+`chore:` or `docs:`, and open a pull request into `main`. GitHub runs the checks
+(formatting, lint, type check, contrast, build) on every pull request; merge only when they pass.
 
 ## Where things are
 
