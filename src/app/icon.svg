@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="HIDS placeholder crest">
+  <!-- PLACEHOLDER crest. Original artwork; replace with the club's own crest. -->
+  <path d="M8 6H92V58C92 89 71 106 50 116C29 106 8 89 8 58Z" fill="#0F1F3D"/>
+  <path d="M15 13H85V58C85 84 67 99 50 108C33 99 15 84 15 58Z" fill="none" stroke="#B08D3C" stroke-width="1.6"/>
+  <path d="M15 40H85M15 75H85" stroke="#B08D3C" stroke-width="0.9"/>
+  <path d="M38 27l3-3.5 3 3.5-3 3.5zM47 27l3-3.5 3 3.5-3 3.5zM56 27l3-3.5 3 3.5-3 3.5z" fill="#B08D3C"/>
+  <text x="50" y="64.5" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="21" letter-spacing="1.5" fill="#FAF7F0">HIDS</text>
+  <path d="M50 83l2.2 4.8 4.8 2.2-4.8 2.2L50 97l-2.2-4.8-4.8-2.2 4.8-2.2z" fill="#B08D3C"/>
+</svg>
