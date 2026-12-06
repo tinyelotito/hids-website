@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HIDS website
 
-## Getting Started
+Public website of the **Hacettepe International Integration and Development Society (HIDS)**
+(_Uluslararası Uyum ve Gelişim Topluluğu_), in English and Turkish.
 
-First, run the development server:
+> **Current state: preview / demo.** Every page exists in both languages and shows the final design
+> and behaviour, but all content is clearly marked **sample** content, and features that are not
+> built yet (editing page, form sending, Telegram bot, gallery) are marked **Under construction**.
+> The preview asks search engines not to index it.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # once
+npm run dev          # http://localhost:3000 (redirects to /en)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command                     | What it does                                           |
+| --------------------------- | ------------------------------------------------------ |
+| `npm run dev`               | Development server with live reload                    |
+| `npm run build`             | Production build (also type-checks)                    |
+| `npm start`                 | Serve the production build                             |
+| `npm run lint`              | ESLint                                                 |
+| `npm run typecheck`         | TypeScript strict check                                |
+| `npm run format`            | Format all files with Prettier                         |
+| `node scripts/contrast.mjs` | Re-check colour contrast and update `docs/contrast.md` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+messages/en.json, tr.json   All interface text (menus, buttons, form labels, errors)
+src/content/sample/         [SAMPLE] content: events, news, partners, team, resources, About text
+src/content/legal.ts        DRAFT privacy and cookie notices (need the President's approval)
+src/lib/content.ts          Data layer: pages call getEvents(), getNews()... (Sanity in Phase 4)
+src/lib/types.ts            Content shapes, matching the planned Sanity schemas
+src/app/[locale]/           One folder per page; /en and /tr are generated from the same files
+src/components/             layout/ (header, footer...), ui/ (buttons, cards...), sections/, forms/
+src/styles/globals.css      Design tokens (colours, fonts) and animations
+public/                     crest-placeholder.svg, og-default.png (social preview image)
+```
 
-## Learn More
+### Changing text
 
-To learn more about Next.js, take a look at the following resources:
+- **Menu, buttons, labels, messages:** edit `messages/en.json` and `messages/tr.json` (same keys in both).
+- **Sample content:** edit the files in `src/content/sample/`. Anything starting with `[SAMPLE]` is shown
+  with a small "Sample" tag. Remove the prefix when the text is real.
+- **Search for leftovers:** `grep -rn "\[SAMPLE\]" src messages` lists every placeholder still on the site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Design rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Only the colours and fonts defined in `src/styles/globals.css` are used: ivory, parchment, navy, gold,
+ink (plus one red for form errors). **Gold is for lines and icons only, never text.** Fonts are
+self-hosted with `@fontsource`: EB Garamond (headings), Source Serif 4 (body), Inter (interface).
+See the hidden style guide at `/en/styleguide`.
 
-## Deploy on Vercel
+### Motion
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Soft fade-ins on scroll (Motion library, `src/components/ui/FadeIn.tsx`), a fade between pages, a
+short first-load splash (pure CSS, can't get stuck) and a thin progress line while pages load. All
+animation is switched off for visitors with "reduce motion" turned on.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy (Vercel)
+
+1. Push this repository to GitHub.
+2. In Vercel: **Add New → Project**, import the repository, keep the default settings, **Deploy**.
+3. Every push to `main` updates the site; every pull request gets its own preview link.
+4. Optional: set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain`) under Settings → Environment Variables.
+
+## Tech
+
+Next.js 16 (App Router, TypeScript strict), Tailwind CSS 4, next-intl, Motion, lucide-react, zod.
+Planned next: Sanity (editing page at `/studio`), Resend, Google Sheets, Telegram alerts,
+Cloudflare Turnstile, Plausible. See the build guide for the full plan.
